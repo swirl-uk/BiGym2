@@ -21,6 +21,31 @@ RENDER_SHADOWS = False
 RENDER_FOG = False
 
 
+def frustum_from_fov(fov: np.ndarray, z_near: float) -> tuple[float, float, float]:
+    """The bottom, top and horizontal centre of a view's frustum at ``z_near``.
+
+    An OpenXR ``Fovf`` is ``(angle_left, angle_right, angle_up, angle_down)``
+    in radians, the left and down angles negative. A headset's view is
+    usually not symmetric up and down; reading the up and down angles in the
+    other order swaps the frustum's bottom and top and draws the scene
+    shifted vertically.
+
+    Args:
+        fov: The view's field of view, ``Fovf.as_numpy()``.
+        z_near: The near plane distance.
+
+    Returns:
+        ``(bottom, top, center)`` on the near plane, as ``mjvGLCamera`` takes
+        them.
+    """
+    tan_left, tan_right, tan_up, tan_down = np.tan(np.asarray(fov, dtype=np.float64))
+    return (
+        float(tan_down * z_near),
+        float(tan_up * z_near),
+        float(0.5 * (tan_left + tan_right) * z_near),
+    )
+
+
 class Renderer(mujoco.Renderer):
     """Customized mujoco.Renderer with decreased font size."""
 
@@ -200,12 +225,10 @@ class VRMujocoRenderer:
         for camera_id, camera in enumerate(self._scene.camera):
             view = views[camera_id]
             z_near, z_far = 0.01, 50.0
-            tan_left, tan_right, tan_down, tan_up = np.tan(view.fov.as_numpy())
-
-            # Setup camera frustum
-            camera.frustum_bottom = -tan_down * z_near
-            camera.frustum_top = -tan_up * z_near
-            camera.frustum_center = 0.5 * (tan_left + tan_right) * z_near
+            bottom, top, center = frustum_from_fov(view.fov.as_numpy(), z_near)
+            camera.frustum_bottom = bottom
+            camera.frustum_top = top
+            camera.frustum_center = center
             camera.frustum_near = z_near
             camera.frustum_far = z_far
 

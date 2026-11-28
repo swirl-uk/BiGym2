@@ -14,10 +14,10 @@ from bigym.vr.collect.session import CollectorSession, CollectorStats
 # vr_mujoco_renderer imports pyopenxr at module level (the `vr` extra).
 # Not importorskip: on macOS importing pyopenxr raises NotImplementedError.
 try:
-    import xr  # noqa: F401
+    import xr
 except Exception:
     pytest.skip("needs the bigym[vr] extra (pyopenxr)", allow_module_level=True)
-from bigym.vr.viewer.vr_mujoco_renderer import VRMujocoRenderer
+from bigym.vr.viewer.vr_mujoco_renderer import VRMujocoRenderer, frustum_from_fov
 
 
 class _SessionRendererStub:
@@ -96,3 +96,19 @@ def test_solid_render_submits_both_eyes_without_touching_mujoco():
     assert len(headset.calls) == 2
     for _side, pixels in headset.calls:
         np.testing.assert_array_equal(pixels, np.full((2, 4, 3), (3, 5, 7)))
+
+
+def test_the_frustum_takes_the_up_and_down_angles_in_openxr_order():
+    # xr.Fovf is (left, right, up, down); a headset looks further down than up.
+    assert [name for name, _ in xr.Fovf._fields_] == [
+        "angle_left",
+        "angle_right",
+        "angle_up",
+        "angle_down",
+    ]
+    left, right, up, down = np.radians([-45.0, 40.0, 40.0, -50.0])
+    fov = xr.Fovf(left, right, up, down).as_numpy()
+    bottom, top, center = frustum_from_fov(fov, 0.01)
+    assert bottom == pytest.approx(np.tan(down) * 0.01)
+    assert top == pytest.approx(np.tan(up) * 0.01)
+    assert center == pytest.approx(0.5 * (np.tan(left) + np.tan(right)) * 0.01)

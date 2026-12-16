@@ -127,10 +127,17 @@ class TeleopSession:
     """One simulated robot under teleoperation. Not thread-safe."""
 
     def __init__(
-        self, *, tasks: list[str], task: str, seed: int, recordings_dir: Path
+        self,
+        *,
+        tasks: list[str],
+        task: str,
+        seed: int,
+        recordings_dir: Path,
+        allow_outside_view: bool = False,
     ) -> None:
         """Load ``task``; ``tasks`` are the ones the page may switch to."""
         self.tasks = tasks
+        self.allow_outside_view = allow_outside_view
         self.recorder = Recorder(recordings_dir, FRAME_SIZE, FRAME_FPS)
         self.view = "onboard"
         self.command_count = 0
@@ -217,6 +224,8 @@ class TeleopSession:
     def set_view(self, view: str) -> None:
         """Show the onboard cameras only, or add an outside camera."""
         check_choice(view, ("onboard", *OUTSIDE_VIEWS))
+        if view != "onboard" and not self.allow_outside_view:
+            raise ValueError("outside views need bigym-teleop --allow-outside-view")
         self.view = view
         self.report(f"View {view}")
 
@@ -458,6 +467,7 @@ class TeleopSession:
             "done": self.done,
             "paused": self.paused,
             "view": self.view,
+            "allow_outside_view": self.allow_outside_view,
             "height": self.height,
             "height_range": self.height_range(),
             "pitch": self.pitch if "pitch" in self.tools.base_slot else None,

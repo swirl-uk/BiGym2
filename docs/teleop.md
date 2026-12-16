@@ -83,7 +83,7 @@ Directions are the robot's own, so **Left** is the robot's left.
 | **Home** | Return the arms to their start pose |
 | **Sync** | Drop the arm goals that the robot did not reach |
 | **Lock wrist** | Hold the wrist orientations. When it is off, the arm solver chooses them |
-| **Outside view** | Add an outside camera and show the wrist positions |
+| **Outside view** | Add an outside camera and show the wrist positions. The page offers it only with `--allow-outside-view` |
 | **Rec** | Record the camera picture. The recording continues after a **Reset** |
 
 The height gauge shows `max` or `min` when the pelvis reaches the end of its
@@ -100,4 +100,5 @@ the page is still not a benchmark result, for these reasons:
 - The pictures leave out the robot's collision meshes. In the benchmark's
   images, these meshes cast flickering shadows on the gripper's fingers.
 - **Outside view** shows a camera and wrist positions that a policy does not
-  get.
+  get. The page offers it only when the server starts with
+  `--allow-outside-view`, so an agent cannot switch it on.

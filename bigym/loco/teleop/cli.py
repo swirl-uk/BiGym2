@@ -29,6 +29,10 @@ class TeleopConfig:
     """Port to listen on."""
     recordings_dir: Path = Path("bigym_teleop")
     """Directory of the recorded mp4 files."""
+    allow_outside_view: bool = False
+    """Offer the Outside view button. It shows a camera and wrist positions
+    that a policy does not get, and an agent that drives the page would click
+    it, so leave it off for agents."""
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -41,6 +45,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         task=config.task,
         seed=config.seed,
         recordings_dir=config.recordings_dir.expanduser().resolve(),
+        allow_outside_view=config.allow_outside_view,
     )
     server = TeleopServer((config.host, config.port), session)
     print(f"Teleoperation page: http://{config.host}:{config.port}", flush=True)

@@ -78,6 +78,7 @@ function applyState(next) {
   $('orientationKey').classList.toggle('on', next.orientation_locked);
 
   const onboard = next.view === 'onboard';
+  $('viewKey').classList.toggle('hidden', !next.allow_outside_view);
   $('viewKey').classList.toggle('on', !onboard);
   $('views').classList.toggle('onboard', onboard);
   document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('on', button.dataset.view === next.view));

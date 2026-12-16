@@ -131,8 +131,15 @@ def test_bad_commands_are_refused(session, name, arguments):
         session.execute(name, arguments)
 
 
+def test_outside_views_need_the_flag(session):
+    session.allow_outside_view = False
+    with pytest.raises(ValueError):
+        session.execute("set_view", {"view": "rec_third"})
+
+
 @pytest.mark.slow
 def test_views_render_at_the_recorded_size(session):
+    session.allow_outside_view = True
     for view in (*teleop.OUTSIDE_VIEWS, "onboard"):
         session.execute("set_view", {"view": view})
         assert session.render().shape == (640, 960, 3)

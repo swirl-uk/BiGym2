@@ -21,7 +21,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 - `type` is one of `feat`, `fix`, `docs`, `test`, `refactor`, `perf`,
   `build`, `ci`, `chore`, `style` or `revert`.
 - `scope` is optional and names the area: `envs`, `tasks`, `robots`,
-  `lowerbody`, `demos`, `eval`, `agent`, `collect`, `viewer`.
+  `lowerbody`, `demos`, `eval`, `agent`, `collect`, `teleop`, `viewer`.
 - The summary is lowercase, in the imperative, with no trailing period.
 
 ```text

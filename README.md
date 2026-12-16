@@ -24,6 +24,7 @@ BiGym 2.0 brings [BiGym](https://github.com/NeuracoreAI/bigym) to a walking huma
 
 ## What you can do
 
+- **[Let a computer-use agent drive a humanoid](#drive-a-humanoid-with-a-computer-use-agent)**: an agent such as OpenAI Skydive clicks the buttons of a web page, and the simulated G1 moves. You can also drive it with your own mouse.
 - **[Benchmark a coding agent](#coding-agent-benchmark)**: an LLM in a harness such as Codex or Claude Code writes `policy.py` from one demonstration video and is scored on the same 100 hidden seeds as learned policies.
 - **[Study agent-written policies](#agent-rollouts)**: replay the 5,400 scored episodes of the paper's agent sessions, with the program lines each step ran.
 - **[Train a policy](#train-a-policy)** on 60 human VR demonstrations for each of the [20 tasks](#tasks), and score it on 100 fixed seeds with bit-exact replay.
@@ -34,7 +35,46 @@ BiGym 2.0 brings [BiGym](https://github.com/NeuracoreAI/bigym) to a walking huma
 
 ## News
 
+- **[2026/12/15]** 🕹️ [Drive a humanoid with a computer-use agent](#drive-a-humanoid-with-a-computer-use-agent) such as OpenAI Skydive: `bigym-teleop` serves a web page where the agent, or you, can drive the G1.
 - **[2026/10/08]** 🎉 BiGym 2.0 is released! The code, **1,200** human VR demonstrations of 20 tasks and **5,400** coding-agent evaluation episodes are all public. Paper on [arXiv](https://arxiv.org/abs/2610.07594).
+
+## Drive a humanoid with a computer-use agent
+
+<p align="center"><img alt="The bigym-teleop page: the robot's cameras in the middle, the left arm's controls in blue, the right arm's in orange. The robot walks up to a kitchen drawer and pushes it closed." src="https://raw.githubusercontent.com/swirl-uk/BiGym2/main/docs/images/teleop.webp" width="100%"></p>
+
+A computer-use agent, such as [OpenAI Skydive](https://learn.chatgpt.com/codex/features/skydive), sees your screen and uses your mouse. `bigym-teleop` gives it a robot to drive. The command serves a web page with the robot's cameras and buttons for the arms, the grippers, and the walk. The agent looks at the cameras and clicks the buttons, and it needs no plugin or API. The page shows **Success** when the task's official check passes.
+
+In the recording above, a script moves the mouse. It plays at 3× speed.
+
+### Set it up on a Mac
+
+The simulation runs on a Linux server. The Mac needs only `ssh`, a browser, and the agent.
+
+1. In the Mac's terminal, connect to the server. `-L` makes the server's page available on your Mac.
+
+   ```bash
+   ssh -L 8765:127.0.0.1:8765 user@your-server
+   ```
+
+2. In that ssh session, install BiGym 2.0 with [uv](https://docs.astral.sh/uv/) and start the page.
+
+   ```bash
+   git clone https://github.com/swirl-uk/BiGym2.git && cd BiGym2
+   uv sync --extra teleop
+   MUJOCO_GL=egl uv run --no-sync bigym-teleop --task drawer_top_close
+   ```
+
+3. On the Mac, open <http://127.0.0.1:8765>. Keep the ssh session open while you use the page.
+
+4. Give your agent the task. In Skydive, press the **Skydive** button next to your profile in the ChatGPT app, then say or type:
+
+   > Use the BiGym page in my browser to push the open top drawer closed. The robot can walk, so step closer if the arms cannot reach. Stop when the page says Success.
+
+OpenAI's [Skydive page](https://learn.chatgpt.com/codex/features/skydive) lists the macOS version, the plans, and the regions that Skydive supports.
+
+### Drive it yourself
+
+Click the same buttons with your mouse. If you sit at a Linux desktop, skip step 1. The [web teleoperation guide](https://bigym2.github.io/docs/teleop.html) lists every control.
 
 ## Roadmap
 
@@ -53,7 +93,7 @@ git clone https://github.com/swirl-uk/BiGym2.git && cd BiGym2
 uv sync
 ```
 
-This installs the environments, the GR00T-WBC lower body, the demonstration loader and the evaluation protocol. The coding-agent benchmark, VR teleoperation and LeRobot export need extras, listed in [Installation](https://bigym2.github.io/docs/installation.html).
+This installs the environments, the GR00T-WBC lower body, the demonstration loader and the evaluation protocol. The coding-agent benchmark, web and VR teleoperation and LeRobot export need extras, listed in [Installation](https://bigym2.github.io/docs/installation.html).
 
 ## Tasks
 

@@ -51,6 +51,7 @@ determinism
 :caption: Tools
 
 demo_collection
+teleop
 agent
 extending
 ```

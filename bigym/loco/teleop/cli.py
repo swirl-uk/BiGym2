@@ -30,9 +30,9 @@ class TeleopConfig:
     recordings_dir: Path = Path("bigym_teleop")
     """Directory of the recorded mp4 files."""
     allow_outside_view: bool = False
-    """Offer the Outside view button. It shows a camera and wrist positions
-    that a policy does not get, and an agent that drives the page would click
-    it, so leave it off for agents."""
+    """Show the Outside view button. The view adds a camera and wrist
+    positions that a policy does not get. Leave the flag off when an agent
+    drives the page."""
 
 
 def main(argv: Sequence[str] | None = None) -> None:

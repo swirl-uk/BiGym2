@@ -45,9 +45,10 @@ Mac, change the first number, as in `-L 9000:127.0.0.1:8765`, and open
 The page has no login, and anyone who can open it can drive the robot. Leave
 `--host` on its default, so that only the ssh connection reaches the page.
 
-## Let Skydive drive
+## Let a computer-use agent drive
 
-Skydive is a mode of the ChatGPT Mac app. OpenAI's
+Any agent that sees the screen and clicks can use the page. The steps below use
+OpenAI Skydive. Skydive is a mode of the ChatGPT Mac app. OpenAI's
 [Skydive page](https://learn.chatgpt.com/codex/features/skydive) lists the macOS
 version, the plans, and the regions that it supports.
 

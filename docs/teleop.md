@@ -1,8 +1,9 @@
 # Web teleoperation
 
 `bigym-teleop` serves a web page that drives a benchmark task in real time. You
-use the page with a mouse. A computer-use agent can use it too, because it sees
-the same camera pictures and clicks the same buttons.
+use the page with a mouse. A computer-use agent such as
+[OpenAI Skydive](https://learn.chatgpt.com/codex/features/skydive) can use it too, because
+it sees the same camera pictures and clicks the same buttons.
 
 The page records videos, not demonstrations. To record demonstrations, use
 [VR collection](demo_collection.md).
@@ -44,9 +45,23 @@ Mac, change the first number, as in `-L 9000:127.0.0.1:8765`, and open
 The page has no login, and anyone who can open it can drive the robot. Leave
 `--host` on its default, so that only the ssh connection reaches the page.
 
+## Let Skydive drive
+
+Skydive is a mode of the ChatGPT Mac app. OpenAI's
+[Skydive page](https://learn.chatgpt.com/codex/features/skydive) lists the macOS
+version, the plans, and the regions that it supports.
+
+1. Open the page on the Mac, as described above.
+2. In the ChatGPT app, press the **Skydive** button next to your profile.
+3. Say or type the task, for example:
+
+   > Use the BiGym page in my browser to push the open top drawer closed. The
+   > robot can walk, so step closer if the arms cannot reach. Stop when the page
+   > says Success.
+
 ## Use a Linux desktop
 
-Follow steps 2 to 4 on the desktop itself. `MUJOCO_GL=egl` is needed only
+Follow steps 2 to 4 of the Mac instructions on the desktop itself. `MUJOCO_GL=egl` is needed only
 without a display.
 
 `bigym-teleop --help` lists the settings.

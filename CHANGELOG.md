@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `bigym-teleop` drives a task from a web page, by hand or by a computer-use
+  agent, and records mp4 videos. It needs the new `teleop` extra.
 - `make_gym(...).get_demos(n, decode_images=False)` keeps the demo frames as
   PNG bytes and decodes an observation when it is indexed: about 7 GB at peak
   instead of 22.5 GB for `stack_blocks`.

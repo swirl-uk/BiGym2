@@ -123,6 +123,9 @@ agent = [
 lerobot = [
     { name = "lerobot", marker = "python_full_version >= '3.12'" },
 ]
+teleop = [
+    { name = "mink" },
+]
 vr = [
     { name = "mink" },
     { name = "pyopenxr" },
@@ -158,6 +161,7 @@ requires-dist = [
     { name = "imageio" },
     { name = "lerobot", marker = "python_full_version >= '3.12' and extra == 'lerobot'", specifier = ">=0.6" },
     { name = "mink", marker = "extra == 'agent'", specifier = ">=1.2" },
+    { name = "mink", marker = "extra == 'teleop'", specifier = ">=1.2" },
     { name = "mink", marker = "extra == 'vr'", specifier = ">=1.2" },
     { name = "mjviser", specifier = ">=0.0.14" },
     { name = "mujoco", specifier = ">=3.8.1,<3.9" },
@@ -177,7 +181,7 @@ requires-dist = [
     { name = "tyro", specifier = ">=0.9" },
     { name = "viser", specifier = ">=1.0.30" },
 ]
-provides-extras = ["vr", "agent", "lerobot"]
+provides-extras = ["vr", "agent", "teleop", "lerobot"]
 
 [package.metadata.requires-dev]
 dev = [

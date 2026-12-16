@@ -40,7 +40,7 @@ BiGym 2.0 brings [BiGym](https://github.com/NeuracoreAI/bigym) to a walking huma
 
 ## Drive a humanoid with a computer-use agent
 
-<p align="center"><img alt="The bigym-teleop page: the robot's cameras in the middle, the left arm's controls in blue, the right arm's in orange. The robot walks up to a kitchen drawer and pushes it closed." src="https://raw.githubusercontent.com/swirl-uk/BiGym2/main/docs/images/teleop.webp" width="100%"></p>
+<p align="center"><img alt="OpenAI Skydive drives the bigym-teleop page: the robot's cameras in the middle, the left arm's controls in blue, the right arm's in orange. The robot pushes a kitchen drawer closed. Sped up 2×." src="https://bigym2.github.io/readme/teleop.webp" width="100%"></p>
 
 A computer-use agent, such as [OpenAI Skydive](https://learn.chatgpt.com/codex/features/skydive), sees your screen and uses your mouse. `bigym-teleop` gives it a robot to drive. The command serves a web page with the robot's cameras and buttons for the arms, the grippers, and the walk. The agent looks at the cameras and clicks the buttons, and it needs no plugin or API. The page shows **Success** when the task's official check passes.
 

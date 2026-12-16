@@ -8,8 +8,9 @@ it sees the same camera pictures and clicks the same buttons.
 The page records videos, not demonstrations. To record demonstrations, use
 [VR collection](demo_collection.md).
 
-```{image} images/teleop.webp
-:alt: The robot pushes a kitchen drawer closed, driven from the page
+```{image} https://bigym2.github.io/readme/teleop.webp
+:alt: OpenAI Skydive drives the page and pushes a kitchen drawer closed. Sped up 2×.
+:width: 100%
 ```
 
 ## Use a Linux server from a Mac

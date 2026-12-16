@@ -80,6 +80,7 @@ bigym-download = "bigym.loco.demos.hub:main"
 bigym-export-lerobot = "bigym.loco.demos.lerobot_export:main"
 bigym-rerender-lerobot = "bigym.loco.demos.rerender:main"
 bigym-agent = "bigym.loco.agent.cli:main"
+bigym-teleop = "bigym.loco.teleop.cli:main"
 
 [project.optional-dependencies]
 # VR teleoperation runtime (`bigym-collect`, bigym.vr.collect / bigym.vr.ik /
@@ -101,6 +102,8 @@ vr = [
 # the same policies the agent wrote; mink backs the `tools` interface's IK and
 # is imported lazily, so the default `strict` interface never needs it.
 agent = ["opencv-python-headless>=4.10", "scipy>=1.12", "mink>=1.2"]
+# Web teleoperation (`bigym-teleop`, bigym.loco.teleop): mink solves the arms.
+teleop = ["mink>=1.2"]
 # LeRobot export/re-render (`bigym-export-lerobot`, `bigym-rerender-lerobot`);
 # imported lazily inside the entry points, so core stays lerobot-free.
 # lerobot>=0.6 only ships for Python>=3.12; the extra is empty below that.

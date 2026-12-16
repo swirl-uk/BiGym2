@@ -146,7 +146,10 @@ class VideoSink:
         self.size = (width, height)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.command = ffmpeg_command(self.path, self.size, fps, crf, binary)
-        self.process = subprocess.Popen(self.command, stdin=subprocess.PIPE)
+        # Its own session, so that Ctrl-C does not stop ffmpeg before close().
+        self.process = subprocess.Popen(
+            self.command, stdin=subprocess.PIPE, start_new_session=True
+        )
         assert self.process.stdin is not None
         self.pipe = self.process.stdin
 

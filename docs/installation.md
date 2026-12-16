@@ -18,6 +18,7 @@ demonstration loader, the evaluation runner and the viewer.
 |---|---|---|
 | `agent` | OpenCV, SciPy, mink | the coding-agent benchmark (`bigym-agent`) |
 | `vr` | pyopenxr, mink | VR teleoperation (`bigym-collect`) |
+| `teleop` | mink | web teleoperation (`bigym-teleop`) |
 | `lerobot` | LeRobot and torch | writing LeRobot datasets (`bigym-export-lerobot`, `bigym-rerender-lerobot`) |
 
 The `lerobot` extra needs Python 3.12 or newer. Below 3.12 it installs

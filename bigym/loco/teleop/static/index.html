@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiGym 2.0 teleop</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<!-- Icons: Lucide (https://lucide.dev), ISC license. -->
+<svg class="hidden" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M9 19a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-6a1 1 0 0 1 1-1h3.293a.707.707 0 0 0 .5-1.207l-7.086-7.086a1 1 0 0 0-1.414 0l-7.086 7.086a.707.707 0 0 0 .5 1.207H8a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="turn" viewBox="0 0 24 24"><path d="M20 20v-7a4 4 0 0 0-4-4H4"/><path d="M9 14 4 9l5-5"/></symbol>
+  <symbol id="yaw" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+  <symbol id="roll" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="tip" viewBox="0 0 24 24"><path d="m10 9 5-5 5 5"/><path d="M4 20h7a4 4 0 0 0 4-4V4"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+  <symbol id="saved" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/><path d="M2 21v-4"/><path d="M7 9h.01"/></symbol>
+  <symbol id="dice" viewBox="0 0 24 24"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></symbol>
+  <symbol id="rise" viewBox="0 0 24 24"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></symbol>
+  <symbol id="lean" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+</svg>
+
+<!-- Cloned once per arm by app.js, which prefixes the labels with the side. -->
+<template id="armTemplate">
+  <section class="arm">
+    <header><span class="name"></span><span class="readout"></span></header>
+    <div class="slider grip" role="group" aria-label="gripper">
+      <button class="open" data-command="set_gripper" data-closed="false" aria-label="gripper open">Open</button>
+      <button class="grab" data-command="set_gripper" data-closed="true" aria-label="gripper grab">Grab</button>
+    </div>
+    <div class="reach">
+      <div class="pad">
+        <button class="key forward" data-command="move_arm" data-forward="1" aria-label="arm forward"><svg class="arrow"><use href="#arrow"/></svg>Fwd</button>
+        <button class="key back" data-command="move_arm" data-forward="-1" aria-label="arm back">Back<svg class="arrow down"><use href="#arrow"/></svg></button>
+        <button class="key to-left" data-command="move_arm" data-left="1" aria-label="arm to the robot's left"><svg class="arrow turn-left"><use href="#arrow"/></svg>Left</button>
+        <button class="key to-right" data-command="move_arm" data-left="-1" aria-label="arm to the robot's right"><svg class="arrow turn-right"><use href="#arrow"/></svg>Right</button>
+        <div class="well"></div>
+        <div class="stick" title="Drag to move the arm" aria-label="arm joystick"></div>
+      </div>
+      <div class="height" role="group" aria-label="arm height">
+        <button class="key" data-command="move_arm" data-up="1" aria-label="arm up"><svg class="arrow"><use href="#arrow"/></svg>Up</button>
+        <button class="key" data-command="move_arm" data-up="-1" aria-label="arm down">Down<svg class="arrow down"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="wrist" role="group" aria-label="wrist">
+      <button class="key" data-command="rotate_arm" data-axis="yaw" data-degrees="15" aria-label="wrist yaw left"><svg><use href="#yaw"/></svg>Yaw left</button>
+      <button class="key" data-command="rotate_arm" data-axis="pitch" data-degrees="-15" aria-label="wrist tip up"><svg><use href="#tip"/></svg>Tip up</button>
+      <button class="key" data-command="rotate_arm" data-axis="yaw" data-degrees="-15" aria-label="wrist yaw right"><svg class="flip"><use href="#yaw"/></svg>Yaw right</button>
+      <button class="key" data-command="rotate_arm" data-axis="roll" data-degrees="-15" aria-label="wrist roll left"><svg><use href="#roll"/></svg>Roll left</button>
+      <button class="key" data-command="rotate_arm" data-axis="pitch" data-degrees="15" aria-label="wrist tip down"><svg class="flip-y"><use href="#tip"/></svg>Tip down</button>
+      <button class="key" data-command="rotate_arm" data-axis="roll" data-degrees="15" aria-label="wrist roll right"><svg class="flip"><use href="#roll"/></svg>Roll right</button>
+    </div>
+  </section>
+</template>
+
+<main>
+  <div class="bar">
+    <select id="taskSelect" aria-label="Task"></select>
+    <button id="nextSeed" class="key" aria-label="Reset with the next seed"><svg><use href="#dice"/></svg><span id="seed"></span></button>
+    <div id="status" role="status"></div>
+    <button id="viewKey" class="key lamp" aria-label="Toggle the outside camera"><svg><use href="#camera"/></svg>Outside view</button>
+    <button id="pauseKey" class="key" aria-label="Pause or resume the simulation"><svg><use href="#pause"/></svg><span></span></button>
+    <button id="recordKey" class="key" aria-label="Start or stop recording"></button>
+    <button id="savedKey" class="key" aria-label="Saved videos"><svg><use href="#saved"/></svg><span></span></button>
+    <div id="drawer" class="hidden"></div>
+  </div>
+
+  <div class="screen-area">
+    <div class="glass">
+      <div id="screen" class="screen">
+        <img src="/stream" alt="Robot camera feed">
+        <div id="views" class="views">
+          <div class="view head"><span>Head</span></div>
+          <div class="view outside"><span>Outside</span>
+            <div class="slider" role="group" aria-label="Outside camera">
+              <button data-command="set_view" data-view="rec_third">Rear</button>
+              <button data-command="set_view" data-view="rec_side">Side</button>
+              <button data-command="set_view" data-view="front">Front, mirrored</button>
+            </div>
+          </div>
+          <div class="view left"><span>Left wrist</span></div>
+          <div class="view right"><span>Right wrist</span></div>
+        </div>
+        <div id="outcome" class="outcome"></div>
+      </div>
+      <small>BiGym 2.0</small>
+    </div>
+  </div>
+
+  <div class="caption"><span id="lastAction"></span><span id="clock"></span></div>
+
+  <div class="dock">
+    <section role="group" aria-label="Walk">
+      <h2>Walk</h2>
+      <div class="row">
+        <button class="key" data-command="walk" data-direction="turn_left" aria-label="Turn left"><svg><use href="#turn"/></svg>Turn</button>
+        <button class="key" data-command="walk" data-direction="forward" aria-label="Walk forward"><svg class="arrow"><use href="#arrow"/></svg>Fwd</button>
+        <button class="key" data-command="walk" data-direction="turn_right" aria-label="Turn right">Turn<svg class="flip"><use href="#turn"/></svg></button>
+      </div>
+      <div class="row">
+        <button class="key" data-command="walk" data-direction="left" aria-label="Step left"><svg class="arrow turn-left"><use href="#arrow"/></svg>Left</button>
+        <button class="key" data-command="walk" data-direction="back" aria-label="Walk back"><svg class="arrow down"><use href="#arrow"/></svg>Back</button>
+        <button class="key" data-command="walk" data-direction="right" aria-label="Step right">Right<svg class="arrow turn-right"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section role="group" aria-label="Body">
+      <h2>Height <span id="gauge" class="gauge"><i></i></span> <span id="height"></span></h2>
+      <div class="row">
+        <button id="standKey" class="key" data-command="change_height" data-delta="0.03" aria-label="Stand 3 cm"><svg><use href="#rise"/></svg>Stand</button>
+        <button class="key lean" data-command="change_pitch" data-delta="0.12" aria-label="Lean forward"><svg><use href="#lean"/></svg>Lean fwd</button>
+      </div>
+      <div class="row">
+        <button id="crouchKey" class="key" data-command="change_height" data-delta="-0.03" aria-label="Crouch 3 cm"><svg class="down"><use href="#rise"/></svg>Crouch</button>
+        <button class="key lean" data-command="change_pitch" data-delta="-0.12" aria-label="Lean back"><svg class="down"><use href="#lean"/></svg>Lean back</button>
+      </div>
+    </section>
+    <section role="group" aria-label="Arm step and pose">
+      <h2>Arm step</h2>
+      <div class="slider">
+        <button data-step="0.01" aria-label="Step 1 cm">1 cm</button>
+        <button data-step="0.02" class="on" aria-label="Step 2 cm">2 cm</button>
+        <button data-step="0.03" aria-label="Step 3 cm">3 cm</button>
+      </div>
+      <div class="row fit">
+        <button class="key" data-command="home_arms" aria-label="Return the arms to their start pose"><svg><use href="#home"/></svg>Home</button>
+        <button class="key" data-command="sync_arms" aria-label="Sync: drop the arm goals that were not reached"><svg><use href="#sync"/></svg>Sync</button>
+        <button id="orientationKey" class="key lamp" aria-label="Hold the wrist orientations"><svg><use href="#lock"/></svg>Lock wrist</button>
+      </div>
+    </section>
+    <button id="resetKey" class="key" data-command="reset" aria-label="Reset the episode"><svg><use href="#reset"/></svg>Reset</button>
+  </div>
+</main>
+</body>
+</html>
